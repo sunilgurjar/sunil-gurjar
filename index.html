@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunil Gurjar | Writer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#1a1a1a,#2d2d2d);
+    color:white;
+    text-align:center;
+}
+
+.hero{
+    padding:60px 20px 30px;
+}
+
+.profile-img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid gold;
+    box-shadow:0 0 25px rgba(255,215,0,0.4);
+}
+
+h1{ margin:20px 0 10px; font-size:36px; }
+
+.intro{
+    max-width:600px;
+    margin:auto;
+    font-size:18px;
+    margin-bottom:20px;
+    outline:none;
+}
+
+.social-section a{
+    margin:0 10px;
+    font-size:22px;
+    color:gold;
+    transition:0.3s;
+}
+.social-section a:hover{
+    transform:scale(1.3);
+    color:white;
+}
+
+.main-nav button{
+    padding:10px 25px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.section{
+    display:none;
+    padding:40px 20px;
+}
+
+.section.active{ display:block; }
+
+.slider{
+    position:relative;
+    max-width:800px;
+    margin:30px auto;
+    overflow:hidden;
+}
+
+.slides{
+    display:flex;
+    transition:transform 0.5s ease-in-out;
+}
+
+.slide{
+    min-width:100%;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+}
+
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:gold;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+}
+
+.prev{ left:0; }
+.next{ right:0; }
+
+.counter{
+    margin-top:15px;
+    font-size:14px;
+    color:gold;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <img src="https://via.placeholder.com/300" class="profile-img">
+    <h1>Sunil Gurjar</h1>
+
+    <div class="intro" contenteditable="true">
+        Main ek writer hoon. Yahan meri kavita, shayari aur novels milengi.
+    </div>
+
+    <div class="social-section">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+    </div>
+
+    <div class="main-nav">
+        <button onclick="showSection('poetry')">Poetry</button>
+        <button onclick="showSection('shayari')">Shayari</button>
+        <button onclick="showSection('novel')">Novel</button>
+    </div>
+</div>
+
+<!-- POETRY -->
+<div id="poetry" class="section active">
+    <h2>Poetry Collection</h2>
+    <div class="slider">
+        <button class="slider-btn prev" onclick="moveSlide('poetry',-1)">‹</button>
+        <div class="slides" id="poetry-slides">
+            <div class="slide">Poem 1 - Dil ki gehraiyon se likhi kavita.</div>
+            <div class="slide">Poem 2 - Prakriti aur jeevan par kavita.</div>
+            <div class="slide">Poem 3 - Umeed aur sapne.</div>
+        </div>
+        <button class="slider-btn next" onclick="moveSlide('poetry',1)">›</button>
+    </div>
+    <div class="counter">Views: <span id="poetry-count">0</span></div>
+</div>
+
+<!-- SHAYARI -->
+<div id="shayari" class="section">
+    <h2>Shayari Collection</h2>
+    <div class="slider">
+        <button class="slider-btn prev" onclick="moveSlide('shayari',-1)">‹</button>
+        <div class="slides" id="shayari-slides">
+            <div class="slide">Shayari 1 - Mohabbat ki kahani.</div>
+            <div class="slide">Shayari 2 - Dard aur judai.</div>
+            <div class="slide">Shayari 3 - Jazba aur attitude.</div>
+        </div>
+        <button class="slider-btn next" onclick="moveSlide('shayari',1)">›</button>
+    </div>
+    <div class="counter">Views: <span id="shayari-count">0</span></div>
+</div>
+
+<!-- NOVEL -->
+<div id="novel" class="section">
+    <h2>Novel Collection</h2>
+    <div class="slider">
+        <button class="slider-btn prev" onclick="moveSlide('novel',-1)">‹</button>
+        <div class="slides" id="novel-slides">
+            <div class="slide">Novel 1 - Chapter 1 Preview</div>
+            <div class="slide">Novel 1 - Chapter 2 Preview</div>
+            <div class="slide">Novel 2 - Thriller Intro</div>
+        </div>
+        <button class="slider-btn next" onclick="moveSlide('novel',1)">›</button>
+    </div>
+    <div class="counter">Views: <span id="novel-count">0</span></div>
+</div>
+
+<script>
+let currentIndex = { poetry:0, shayari:0, novel:0 };
+
+function showSection(sectionId){
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+    increaseCount(sectionId);
+}
+
+function moveSlide(section, direction){
+    const slides = document.getElementById(section + "-slides");
+    const totalSlides = slides.children.length;
+
+    currentIndex[section] += direction;
+    if(currentIndex[section] < 0) currentIndex[section] = totalSlides - 1;
+    if(currentIndex[section] >= totalSlides) currentIndex[section] = 0;
+
+    slides.style.transform =
+        "translateX(-" + currentIndex[section] * 100 + "%)";
+
+    increaseCount(section);
+}
+
+function increaseCount(section){
+    let count = localStorage.getItem(section + "-views");
+    if(!count) count = 0;
+    count++;
+    localStorage.setItem(section + "-views", count);
+    document.getElementById(section + "-count").innerText = count;
+}
+
+window.onload = function(){
+    ['poetry','shayari','novel'].forEach(section=>{
+        let count = localStorage.getItem(section + "-views");
+        if(!count) count = 0;
+        document.getElementById(section + "-count").innerText = count;
+    });
+};
+</script>
+
+</body>
+</html>
